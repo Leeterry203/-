@@ -1,0 +1,11 @@
+*.exe
+/test_cipher
+/test_packet
+/test_collect
+/test_recover
+/send
+/receive
+/checkpoint
+/sent.txt
+/recovered.txt
+/test_recovered.tmp

@@ -1,0 +1,190 @@
+DEBUGGING C PROGRAMS WITH GDB AND LLDB - SUPPLEMENTARY CHECK POINTS
+
+Use MSYS2 UCRT64 Bash with GCC/GDB on Windows, or Terminal with Clang/LLDB
+on macOS. Open this file in an editor and copy commands from it to avoid PDF
+line breaks. Working directory: base_code/debugger_tutorial/check_points/
+Run each command on its own. Compile successfully before starting a debugger.
+
+WINDOWS SHELL COMMANDS - enter at the shell prompt, not at (gdb).
+
+Check Point 1
+gcc -Wall -Wextra -std=c11 -g -O0 01_average_score.c -o average.exe
+gdb ./average.exe
+
+Check Point 2
+gcc -Wall -Wextra -std=c11 -g -O0 02_total_score.c -o total.exe
+gdb ./total.exe
+
+Check Point 3
+gcc -Wall -Wextra -std=c11 -g -O0 03_recursive_factorial.c -o factorial.exe
+gdb ./factorial.exe
+
+macOS SHELL COMMANDS - enter at the shell prompt, not at (lldb).
+
+Check Point 1
+clang -Wall -Wextra -std=c11 -g -O0 01_average_score.c -o average
+lldb ./average
+
+Check Point 2
+clang -Wall -Wextra -std=c11 -g -O0 02_total_score.c -o total
+lldb ./total
+
+Check Point 3
+clang -Wall -Wextra -std=c11 -g -O0 03_recursive_factorial.c -o factorial
+lldb ./factorial
+
+GDB COMMANDS - enter inside the appropriate GDB session, one at a time.
+Do not type the (gdb) prompt. Record the values yourself.
+Line numbers refer to the original files; adjust them if you insert/remove lines.
+
+Check Point 1: compare integer and floating-point division
+b 01_average_score.c:25
+r
+p total
+p total / 5
+p total / 5.0
+whatis total / 5
+whatis total / 5.0
+n
+p average1
+whatis average1
+n
+p average2
+whatis average2
+n
+p average3
+whatis average3
+q
+
+Check Point 2: pause BEFORE the array read
+b 02_total_score.c:29
+r
+p count
+p scores
+display i
+display total
+Then check i against the valid array indices at each pause.
+If the index is valid, enter c. Repeat after each pause.
+At the first invalid index, enter q and answer y to confirm.
+Do NOT execute the invalid read or evaluate scores[i] with an invalid index.
+
+Check Point 3: enter the next recursive call and compare frames
+b factorial
+r
+p n
+n
+s
+bt
+f 1
+p n
+f 0
+Then repeat n over the base-case check and s into the recursive call.
+Inspect n at each new call. At the base case, stop before its return statement.
+Inspect the stack with bt, record the value about to return, then enter fin.
+If needed, use n until smaller has been initialised, then enter:
+p smaller
+n
+p result
+Use fin to return another level and repeat. Inspect answer in main only after
+its initialisation. Leave GDB with q.
+
+LLDB COMMANDS - enter inside the appropriate LLDB session, one at a time.
+Do not type the (lldb) prompt. Most shorthand below matches GDB. LLDB does not
+support whatis; p shows a type and value, and fr v -T lists explicit types.
+In LLDB, display must be followed by an expression. To list displays, use
+target stop-hook list; do not enter display by itself.
+
+Check Point 1: compare integer and floating-point division
+b 01_average_score.c:25
+r
+p total
+p total / 5
+p total / 5.0
+n
+n
+n
+fr v -T average1 average2 average3
+q
+
+Check Point 2: pause BEFORE the array read
+b 02_total_score.c:29
+r
+p count
+p scores
+display i
+display total
+Then check i against the valid array indices at each pause.
+If the index is valid, enter c. Repeat after each pause.
+At the first invalid index, enter q.
+Do NOT execute the invalid read or evaluate scores[i] with an invalid index.
+
+Check Point 3: enter the next recursive call and compare frames
+b factorial
+r
+p n
+n
+s
+bt
+f 1
+p n
+f 0
+Then repeat n over the base-case check and s into the recursive call.
+Inspect n at each new call. At the base case, stop before its return statement.
+Inspect the stack with bt, record the value about to return, then enter fin.
+If needed, use n until smaller has been initialised, then enter:
+p smaller
+n
+p result
+Use fin to return another level and repeat. Inspect answer in main only after
+its initialisation. Leave LLDB with q.
+
+GDB QUICK REFERENCE
+Full command              Shorthand                 Purpose
+break main                b main                    Pause when main is entered.
+break FILE.c:LINE         b FILE.c:LINE             Set a breakpoint at a source line.
+run                       r                         Start the loaded program.
+list                      l                         Show nearby source lines and numbers.
+next                      n                         Execute a line, stepping over calls.
+step                      s                         Step into a called function.
+continue                  c                         Resume until a breakpoint or exit.
+print EXPRESSION          p EXPRESSION              Print an expression once.
+whatis VARIABLE           whatis VARIABLE           Show a variable's type.
+display EXPRESSION        display EXPRESSION        Print an expression at each stop.
+info locals               info locals               Show locals in the selected frame.
+backtrace                 bt                        List active calls (stack frames).
+frame NUMBER              f NUMBER                  Select a frame to inspect.
+finish                    fin                       Run until the selected call returns.
+quit                      q                         Leave GDB; confirm if still active.
+
+LLDB QUICK REFERENCE
+Full command                         Shorthand              Purpose
+breakpoint set --name main           b main                 Pause in main.
+breakpoint set --file FILE.c --line LINE
+                                     b FILE.c:LINE          Break at a source line.
+process launch                       r                      Start the loaded program.
+source list                          l                      Show nearby source lines.
+thread step-over                     n                      Step over a called function.
+thread step-in                       s                      Step into a called function.
+process continue                     c                      Resume execution.
+dwim-print -- EXPRESSION             p EXPRESSION           Print a type and value.
+frame variable -T VARIABLE           fr v -T VARIABLE       Show types and values.
+display EXPRESSION                   display EXPRESSION     Print at each stop.
+frame variable                       fr v                   Show frame variables.
+thread backtrace                     bt                     List active calls.
+frame select NUMBER                  f NUMBER               Select a frame.
+thread step-out                      fin                    Finish the selected call.
+quit                                 q                      Leave LLDB.
+
+OTHER USEFUL COMMANDS
+GDB:  info display, undisplay NUMBER, info breakpoints, delete NUMBER
+LLDB: target stop-hook list, undisplay NUMBER, breakpoint list,
+      breakpoint delete NUMBER
+Both: help COMMAND; Ctrl+C pauses a running program.
+
+Important: f selects a stack frame; fin runs until the selected call returns.
+Replace capitalised placeholders with actual values.
+
+AFTER A REPAIR
+Quit the debugger, save the C source, rerun the relevant compiler command,
+then start a new debugger session. The debugger does not rebuild the program.
+Recheck breakpoint line numbers if you added or removed source lines.

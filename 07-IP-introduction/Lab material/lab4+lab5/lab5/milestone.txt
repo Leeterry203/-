@@ -1,0 +1,16 @@
+Dear students,
+
+Congratulations on completing all the labs in UESTCHN1005 - Introductory Programming!
+
+Throughout this course, we hope you have learnt to break a complex problem into smaller tasks, reason about each part, and build and test a program step by step. These skills will serve you well in your future engineering studies.
+
+Some of you may wonder why learning to program still matters when AI tools can generate code so quickly. It is a fair question, and how best to learn with AI is still being debated.
+
+Our view is that solid foundations remain essential to your growth as an engineer. This course is about more than writing C code: it is about turning a problem into a model, organising a project, understanding how its parts fit together, and checking whether a solution works. These skills also help you judge, test, and improve code produced by AI.
+
+You have just used a program you built to recover this message. That is a fitting milestone: a collection of small functions has become a working system.
+
+We hope you have enjoyed the course. Good luck with your final exam, and keep building! ;)
+
+Yours sincerely,
+The GTA Team

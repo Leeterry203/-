@@ -1,0 +1,19 @@
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+
+# Temporary build and runtime files
+tmp/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Compiled binaries and debug artifacts
+*.exe
+*.dll
+*.obj
+*.o
+*.pdb
+*.ilk
+*.exp

@@ -1,0 +1,113 @@
+Lab 5 Secret Courier: Join the Packets
+Working directory: base_code/lab5/
+Open this file in VS Code. Copy and run one command at a time; compile successfully before running.
+Place the folder containing your Lab 4 sources at base_code/lab4/, beside base_code/lab5/.
+To build A-B, keep your completed courier.h and the supplied cipher.h in ../lab4/.
+For C-D, also keep your completed cipher.c and the supplied support.c and support.h there.
+Submit lab4/courier.h and six files in lab5/: receiver.h, collect.c, merge.c, receiver_io.h, receiver_io.c, receive.c.
+The assessment environment supplies the other dependencies.
+A1: define PacketNode in receiver.h. A2-A4: implement append/find/free in collect.c.
+A5: return to receiver.h and declare those three functions, matching your definitions.
+Complete A1-A5 before running Exercise A tests. Add the merge declaration in Exercise B.
+In receive.c, main's parameters, command-line checks, result output and return are supplied.
+Complete its middle workflow: declare three null heads and a Result variable named result; load, merge, save and free.
+Order: Guide 1 -> Check Point 1 -> Guide 2 -> A -> Guide 3 -> B -> Guide 4 and Check Point 2 -> C -> D.
+After Check Point 2, complete C1-C2 in receiver_io.c and run test_io. Start D after PASS Lab 5 Exercise C1-C2.
+Declare load_packets in receiver_io.h yourself. Its DATA-reading while condition is supplied; complete the first META read and marked file/append operations.
+save_message parameters and declaration are supplied.
+For every receiver run, use an output file separate from both inputs. A new filename is safest.
+Different spellings such as a.txt and ./a.txt can name the same file and allow the output to overwrite the packets.
+
+macOS zsh
+
+Exercise A: test after completing A1-A5
+clang -Wall -Wextra -std=c11 -DTEST_ALLOCATOR test_collect.c test_alloc.c collect.c -o test_collect
+./test_collect
+
+Exercise B: Merge
+clang -Wall -Wextra -std=c11 -DTEST_ALLOCATOR test_merge.c test_alloc.c collect.c merge.c -o test_merge
+./test_merge
+
+Exercise C1-C2: Complete the file operations
+clang -Wall -Wextra -std=c11 -DTEST_ALLOCATOR test_io.c test_alloc.c receiver_io.c collect.c ../lab4/cipher.c ../lab4/support.c -o test_io
+./test_io
+
+Exercise D: Complete the receiver
+clang -Wall -Wextra -std=c11 receive.c receiver_io.c collect.c merge.c ../lab4/cipher.c ../lab4/support.c -o receive
+./receive fixtures/a.txt fixtures/b.txt recovered.txt KEY
+cmp fixtures/original.txt recovered.txt && echo "PASS exact sample bytes"
+
+Application examples (after building receive)
+./receive fixtures/complete.txt fixtures/complete.txt recovered.txt KEY
+./receive fixtures/empty.txt fixtures/empty.txt empty-output.txt KEY
+./receive fixtures/not_found.txt fixtures/b.txt recovered.txt KEY
+./receive fixtures/a.txt fixtures/not_found.txt recovered.txt KEY
+./receive
+./receive fixtures/a.txt fixtures/b.txt recovered.txt ""
+
+Completion milestone (after Exercise D)
+./receive fixtures/milestone_a.txt fixtures/milestone_b.txt milestone.txt Glasgow
+
+Set the executable for the shared Exercise D failure checks at the end of this file.
+receiver=./receive
+
+Unassessed Check Points (run from the same lab folder)
+clang -Wall -Wextra -std=c11 check_points/01_list_basics.c -o checkpoint
+./checkpoint
+clang -Wall -Wextra -std=c11 check_points/02_file_lifetime.c -o checkpoint
+./checkpoint
+
+Windows MSYS2 UCRT64 Bash
+
+Exercise A: test after completing A1-A5
+gcc -Wall -Wextra -std=c11 -DTEST_ALLOCATOR test_collect.c test_alloc.c collect.c -o test_collect.exe
+./test_collect.exe
+
+Exercise B: Merge
+gcc -Wall -Wextra -std=c11 -DTEST_ALLOCATOR test_merge.c test_alloc.c collect.c merge.c -o test_merge.exe
+./test_merge.exe
+
+Exercise C1-C2: Complete the file operations
+gcc -Wall -Wextra -std=c11 -DTEST_ALLOCATOR test_io.c test_alloc.c receiver_io.c collect.c ../lab4/cipher.c ../lab4/support.c -o test_io.exe
+./test_io.exe
+
+Exercise D: Complete the receiver
+gcc -Wall -Wextra -std=c11 receive.c receiver_io.c collect.c merge.c ../lab4/cipher.c ../lab4/support.c -o receive.exe
+./receive.exe fixtures/a.txt fixtures/b.txt recovered.txt KEY
+cmp fixtures/original.txt recovered.txt && echo "PASS exact sample bytes"
+
+Application examples (after building receive.exe)
+./receive.exe fixtures/complete.txt fixtures/complete.txt recovered.txt KEY
+./receive.exe fixtures/empty.txt fixtures/empty.txt empty-output.txt KEY
+./receive.exe fixtures/not_found.txt fixtures/b.txt recovered.txt KEY
+./receive.exe fixtures/a.txt fixtures/not_found.txt recovered.txt KEY
+./receive.exe
+./receive.exe fixtures/a.txt fixtures/b.txt recovered.txt ""
+
+Completion milestone (after Exercise D)
+./receive.exe fixtures/milestone_a.txt fixtures/milestone_b.txt milestone.txt Glasgow
+Get-Content .\milestone.txt
+
+Set the executable for the shared Exercise D failure checks at the end of this file.
+receiver=./receive.exe
+
+Unassessed Check Points (run from the same lab folder)
+gcc -Wall -Wextra -std=c11 check_points/01_list_basics.c -o checkpoint.exe
+./checkpoint.exe
+gcc -Wall -Wextra -std=c11 check_points/02_file_lifetime.c -o checkpoint.exe
+./checkpoint.exe
+
+Exercise D failure checks (both shells, after setting receiver above)
+Use a temporary directory for the output and the input copy. Run each status check immediately after its receive command.
+check_dir=$(mktemp -d ./receiver-check.XXXXXX)
+
+A missing second input should print RESULT IO, return failure, and preserve an existing destination.
+printf 'keep these bytes\n' > "$check_dir/before.txt"
+cp "$check_dir/before.txt" "$check_dir/output.txt"
+"$receiver" fixtures/a.txt "$check_dir/missing.txt" "$check_dir/output.txt" KEY
+test "$?" -ne 0 && cmp "$check_dir/before.txt" "$check_dir/output.txt" && echo "PASS exit status and output bytes"
+
+An output path identical to an input path should print RESULT INVALID, return failure, and preserve the input copy.
+cp fixtures/a.txt "$check_dir/a.txt"
+"$receiver" "$check_dir/a.txt" fixtures/b.txt "$check_dir/a.txt" KEY
+test "$?" -ne 0 && cmp fixtures/a.txt "$check_dir/a.txt" && echo "PASS exit status and input bytes"

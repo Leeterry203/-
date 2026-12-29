@@ -1,0 +1,76 @@
+Lab 3 commands
+Working directory: base_code/lab3/
+Open this file in VS Code and use its integrated terminal.
+Run one command at a time. Compile successfully before running.
+For Check Point 1, find the line numbers marked DEBUG STOP 1, 2, and 3.
+In LLDB or GDB, use b 01_read_text.c:LINE for each actual line number, then r.
+Enter the first name while the program is running. After inspecting the first
+stop, use c, then enter the same name again while the program is running.
+After inspecting word at the second stop, use c to observe the repeated scanf
+at the third stop. Predict whether it needs another line of input.
+At a stop, use p line[0], p line[1], etc., or p word[0], p word[1], etc.
+Use c to continue to the next stop and q to quit the debugger.
+
+macOS (zsh)
+Exercise A
+clang -Wall -Wextra -std=c11 test_read_line.c util.c -o test_read_line
+./test_read_line
+Exercise B
+clang -Wall -Wextra -std=c11 test_tracking.c tracking.c -o test_tracking
+./test_tracking
+Exercise C
+clang -Wall -Wextra -std=c11 test_parcel.c parcel.c -o test_parcel
+./test_parcel
+Exercise D
+clang -Wall -Wextra -std=c11 test_sorting.c sorting.c -o test_sorting
+./test_sorting
+Exercise E
+clang -Wall -Wextra -std=c11 test_util.c util.c -o test_util
+./test_util
+Exercise F
+clang -Wall -Wextra -std=c11 main.c tracking.c parcel.c sorting.c util.c -o parcel_dispatch
+./parcel_dispatch
+Check Point 1
+clang -Wall -Wextra -std=c11 -g -O0 check_points/01_read_text.c -o check_point_01
+lldb ./check_point_01
+Check Point 2
+clang -Wall -Wextra -std=c11 check_points/02_code_capacity.c -o check_point_02
+./check_point_02
+Check Point 3
+clang -Wall -Wextra -std=c11 check_points/03_parcel_members.c -o check_point_03
+./check_point_03
+Check Point 4
+clang -Wall -Wextra -std=c11 check_points/04_bubble_sort.c -o check_point_04
+./check_point_04
+
+Windows (MSYS2 UCRT64 Bash)
+Exercise A
+gcc -Wall -Wextra -std=c11 test_read_line.c util.c -o test_read_line.exe
+./test_read_line.exe
+Exercise B
+gcc -Wall -Wextra -std=c11 test_tracking.c tracking.c -o test_tracking.exe
+./test_tracking.exe
+Exercise C
+gcc -Wall -Wextra -std=c11 test_parcel.c parcel.c -o test_parcel.exe
+./test_parcel.exe
+Exercise D
+gcc -Wall -Wextra -std=c11 test_sorting.c sorting.c -o test_sorting.exe
+./test_sorting.exe
+Exercise E
+gcc -Wall -Wextra -std=c11 test_util.c util.c -o test_util.exe
+./test_util.exe
+Exercise F
+gcc -Wall -Wextra -std=c11 main.c tracking.c parcel.c sorting.c util.c -o parcel_dispatch.exe
+./parcel_dispatch.exe
+Check Point 1
+gcc -Wall -Wextra -std=c11 -g -O0 check_points/01_read_text.c -o check_point_01.exe
+gdb ./check_point_01.exe
+Check Point 2
+gcc -Wall -Wextra -std=c11 check_points/02_code_capacity.c -o check_point_02.exe
+./check_point_02.exe
+Check Point 3
+gcc -Wall -Wextra -std=c11 check_points/03_parcel_members.c -o check_point_03.exe
+./check_point_03.exe
+Check Point 4
+gcc -Wall -Wextra -std=c11 check_points/04_bubble_sort.c -o check_point_04.exe
+./check_point_04.exe

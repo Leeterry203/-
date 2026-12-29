@@ -1,0 +1,92 @@
+Lab 2 - Compile and Run Commands
+
+Open this file in VS Code and copy commands from here.
+Set the terminal working directory to base_code/lab2/ before running them.
+Use zsh on macOS or the MSYS2 UCRT64 Bash terminal on Windows.
+Choose your Exercise or Check Point and platform. Copy and run one command at a time:
+compile first, then run the program only if compilation succeeds.
+Each command below occupies one physical line; editor word wrap is visual only.
+Complete the relevant source files before expecting the required results or passing tests.
+Do not compile all .c files together. Do not submit commands.txt to CodeGrade.
+
+Check Point 1: Brightest Pixel
+=============================
+
+Run these commands from base_code/lab2/, not its check_points/ subfolder.
+
+macOS
+clang -Wall -Wextra -std=c11 check_points/01_brightest_pixel.c -o check_brightest_pixel
+./check_brightest_pixel
+
+Windows (MSYS2 UCRT64)
+gcc -Wall -Wextra -std=c11 check_points/01_brightest_pixel.c -o check_brightest_pixel.exe
+./check_brightest_pixel.exe
+
+Check Point 2: Parameter Changes
+============================
+
+Run these commands from base_code/lab2/, not its check_points/ subfolder.
+
+macOS
+clang -Wall -Wextra -std=c11 check_points/02_parameter_changes.c -o check_parameter_changes
+./check_parameter_changes
+
+Windows (MSYS2 UCRT64)
+gcc -Wall -Wextra -std=c11 check_points/02_parameter_changes.c -o check_parameter_changes.exe
+./check_parameter_changes.exe
+
+Exercise A: Print an Image
+==========================
+
+macOS
+clang -Wall -Wextra -std=c11 test_print_image.c print_image.c -o test_print_image
+./test_print_image
+
+Windows (MSYS2 UCRT64)
+gcc -Wall -Wextra -std=c11 test_print_image.c print_image.c -o test_print_image.exe
+./test_print_image.exe
+
+Exercise B: Blend Two Images
+============================
+
+macOS
+clang -Wall -Wextra -std=c11 test_blend.c image_blend.c -o test_blend
+./test_blend
+
+Windows (MSYS2 UCRT64)
+gcc -Wall -Wextra -std=c11 test_blend.c image_blend.c -o test_blend.exe
+./test_blend.exe
+
+Exercise C: Adjust Brightness
+=============================
+
+macOS
+clang -Wall -Wextra -std=c11 test_brightness.c brightness.c -o test_brightness
+./test_brightness
+
+Windows (MSYS2 UCRT64)
+gcc -Wall -Wextra -std=c11 test_brightness.c brightness.c -o test_brightness.exe
+./test_brightness.exe
+
+Exercise D: Rotate an Image
+===========================
+
+macOS
+clang -Wall -Wextra -std=c11 test_rotate.c rotate.c -o test_rotate
+./test_rotate
+
+Windows (MSYS2 UCRT64)
+gcc -Wall -Wextra -std=c11 test_rotate.c rotate.c -o test_rotate.exe
+./test_rotate.exe
+
+Exercise E: Build the Main Program
+==================================
+
+macOS
+clang -Wall -Wextra -std=c11 main.c print_image.c image_blend.c brightness.c rotate.c -o image_processor
+./image_processor
+
+Windows (MSYS2 UCRT64)
+gcc -Wall -Wextra -std=c11 main.c print_image.c image_blend.c brightness.c rotate.c -o image_processor.exe
+./image_processor.exe
+
