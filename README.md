@@ -2,6 +2,8 @@
 
 本仓库是**电子科技大学格拉斯哥学院（格院）大一学习资料**的公开整理版，汇集大一阶段的课程课件、作业、考试资料与复习提纲。资料按课程编号归档，方便浏览、检索和整门课程下载。
 
+This repository collects first-year study materials for the University of Electronic Science and Technology of China (UESTC) Glasgow College, including lecture slides, assignments, past exam papers and review notes.
+
 > 本仓库用于学习交流。资料版权归各自作者及课程方所有，请勿用于商业传播。
 
 ## 资料目录
