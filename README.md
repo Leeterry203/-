@@ -16,14 +16,14 @@ This repository collects first-year study materials for the University of Electr
 | 04 | [心理健康与创新能力](./04-心理健康与创新能力/) | 心理情景剧、剧本与模板 | 3 | 67.35 MB |
 | 05 | [Calculus I](./05-Calculus-I/) | 教材、李小舟课件、作业、期中与期末真题、复习精选 | 31 | 91.52 MB |
 | 06 | [English](./06-English/) | GE Assessment、Group Discussion、Infographic、Phase 1/2 真题与模拟 | 31 | 39.74 MB |
-| 07 | [IP introduction](./07-IP-introduction/) | 上课课件、实验代码与指导、期中/期末真题、期末报告模板、整理附件 | 121 | 103.86 MB |
+| 07 | [编程导论](./07-编程导论/) | 上课课件、实验代码与指导、期中/期末真题、期末报告模板、整理附件 | 121 | 103.86 MB |
 
-共收录 **193 个资料文件，约 310.8 MB**（含 `IP introduction` 的精简附件）。
+共收录 **193 个资料文件，约 310.8 MB**（含“编程导论”的精简附件）。
 
 ## 目录约定
 
 - `01` 至 `07` 是课程编号；每门课程内部按用途分类，例如“上课课件”“作业”“期中考试”“期末考试”“期末复习”。
-- `07-IP-introduction/Lab-material-clean.zip` 是实验资料的净版压缩包，约 19 MB，解压后包含代码、实验说明和实验指导 PDF，可一键下载。
+- `07-编程导论/Lab-material-clean.zip` 是实验资料的净版压缩包，约 19 MB，解压后包含代码、实验说明和实验指导 PDF，可一键下载。
 - `心理剧.mp4` 本身已是压缩视频格式，直接保留原文件，以避免重复压缩造成的时间和解压成本。
 - 仓库完整下载：进入 GitHub 仓库首页，点击 **Code → Download ZIP**。
 
